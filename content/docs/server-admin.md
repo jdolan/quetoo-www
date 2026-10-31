@@ -62,9 +62,11 @@ To run multiple server instances, create a `.cfg` file per instance and enable e
 ```sh
 # Create a CTF instance on port 1999
 sudo cp /etc/quetoo-dedicated/default.cfg /etc/quetoo-dedicated/ctf.cfg
-# Edit /etc/quetoo-dedicated/ctf.cfg: set net_port 1999, game ctf, etc.
+# Edit /etc/quetoo-dedicated/ctf.cfg: set net_port 1999, and add the line: game ctf
 sudo systemctl enable --now quetoo-dedicated@ctf
 ```
+
+The game is a command, so the line MUST be `game ctf`, not `set game ctf`. With `set game ctf`, the server crashes when it starts.
 
 Each instance is managed independently. A typical three-server VPS might have `default.cfg` (FFA, port 1998), `ctf.cfg` (CTF, port 1999), and `instagib.cfg` (Instagib, port 2000).
 
