@@ -93,7 +93,7 @@ sudo tail -n 60 /var/lib/quetoo/.local/share/WickedOldGames/Quetoo/logs/default-
 
 When you report a crash, you SHOULD include the crash report and the end of the log of the run that crashed (`<instance>.log.1` if the server has restarted since).
 
-To give a server that you start by hand its own log, pass `-l <path>` (or `--logFile <path>`). A relative name goes in the game's directory in the user directory, and an absolute path is used as given. The crash log takes the same name with `-crash` added.
+To give a server that you start by hand its own log, pass `-l <path>` (or `--logFile <path>`). A relative name goes in the `default` directory of the user directory, and an absolute path is used as given. The crash log takes the same name with `-crash` added.
 
 ---
 
