@@ -79,6 +79,20 @@ quetoo-attach ctf       # attaches to the "ctf" instance
 
 Detach with **Ctrl-A D** without stopping the server.
 
+### Logs and Crashes
+
+Each instance writes its log to `/var/lib/quetoo/.local/share/WickedOldGames/Quetoo/logs/<instance>.log`, for example `logs/default.log`. A server that stops is restarted by systemd after five seconds, and each start keeps the logs of the previous ten runs as `<instance>.log.1` (the newest) to `<instance>.log.10`.
+
+If a server crashes, it writes a crash report with a backtrace to the end of its log, and also to `<instance>-crash.log` in the same directory. The crash log is never truncated or rotated, so it holds every crash of the instance. To see why a server restarted:
+
+```sh
+sudo tail -n 60 /var/lib/quetoo/.local/share/WickedOldGames/Quetoo/logs/default-crash.log
+```
+
+When you report a crash, you SHOULD include the crash report and the end of the log of the run that crashed (`<instance>.log.1` if the server has restarted since).
+
+To give a server that you start by hand its own log, pass `-l <path>` (or `--logFile <path>`). A relative name goes in the game's directory in the user directory, and an absolute path is used as given. The crash log takes the same name with `-crash` added.
+
 ---
 
 ## Updates
