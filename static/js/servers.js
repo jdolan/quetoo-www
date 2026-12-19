@@ -17,6 +17,14 @@ function stripColors(str) {
   return (str || '').replace(/\^[0-9]/g, '');
 }
 
+// Escape a string that a game server reports, before it goes into HTML. Any server can list itself,
+// and choose its own hostname, map and player names.
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[c]);
+}
+
 // ── Sort state ────────────────────────────────────────────────────────────────
 
 const SORT_COLS = [
@@ -89,9 +97,9 @@ function renderServers(servers) {
     const playerRows = s.players.length
       ? s.players.map(p => `
           <tr${p.ai ? ' class="servers-player-bot"' : ''}>
-            <td>${stripColors(p.name)}${p.ai ? ' <span class="servers-bot-badge">bot</span>' : ''}</td>
-            <td class="servers-cell-num">${p.score}</td>
-            <td class="servers-cell-num">${p.ping} ms</td>
+            <td>${escapeHtml(stripColors(p.name))}${p.ai ? ' <span class="servers-bot-badge">bot</span>' : ''}</td>
+            <td class="servers-cell-num">${escapeHtml(p.score)}</td>
+            <td class="servers-cell-num">${escapeHtml(p.ping)} ms</td>
           </tr>`).join('')
       : '<tr><td colspan="3" class="servers-no-players">No players</td></tr>';
 
@@ -99,15 +107,15 @@ function renderServers(servers) {
       <tr class="servers-row" data-idx="${idx}" onclick="togglePlayers(${idx})">
         <td>
           <span class="servers-dot ${dotClass}"></span>
-          <span class="servers-hostname">${stripColors(s.hostname)}</span>
+          <span class="servers-hostname">${escapeHtml(stripColors(s.hostname))}</span>
         </td>
-        <td class="servers-game">${s.game || '—'}</td>
-        <td class="servers-map">${s.map || '—'}</td>
-        <td class="servers-gameplay">${s.gameplay || '—'}</td>
-        <td class="servers-cell-num">${visible}/${s.max_clients}</td>
+        <td class="servers-game">${escapeHtml(s.game) || '—'}</td>
+        <td class="servers-map">${escapeHtml(s.map) || '—'}</td>
+        <td class="servers-gameplay">${escapeHtml(s.gameplay) || '—'}</td>
+        <td class="servers-cell-num">${visible}/${escapeHtml(s.max_clients)}</td>
         <td class="servers-join-cell">
           <a class="servers-join btn btn-sm"
-             href="https://quetoo.org/join/?${s.ip}:${s.port}"
+             href="https://quetoo.org/join/?${encodeURIComponent(s.ip)}:${encodeURIComponent(s.port)}"
              onclick="event.stopPropagation()">Join</a>
         </td>
       </tr>
@@ -165,7 +173,7 @@ async function loadServers() {
     applyAndRender();
     elRefreshStatus.textContent = `· updated ${new Date().toLocaleTimeString()}`;
   } catch (e) {
-    elList.innerHTML = `<div class="servers-error">Failed to load servers: ${e.message}</div>`;
+    elList.innerHTML = `<div class="servers-error">Failed to load servers: ${escapeHtml(e.message)}</div>`;
   }
 }
 
