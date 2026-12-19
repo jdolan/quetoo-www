@@ -110,7 +110,7 @@ function renderServers(servers) {
           <span class="servers-hostname">${escapeHtml(stripColors(s.hostname))}</span>
         </td>
         <td class="servers-game">${escapeHtml(s.game) || '—'}</td>
-        <td class="servers-map">${escapeHtml(s.map) || '—'}</td>
+        <td class="servers-map">${escapeHtml(s.map) || '—'}${s.scenario ? ` <span class="servers-scenario">${escapeHtml(s.scenario)}</span>` : ''}</td>
         <td class="servers-gameplay">${escapeHtml(s.gameplay) || '—'}</td>
         <td class="servers-cell-num">${visible}/${escapeHtml(s.max_clients)}</td>
         <td class="servers-join-cell">

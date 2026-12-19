@@ -452,6 +452,14 @@
   font-style: italic;
 }
 
+.servers-scenario {
+  opacity: 0.75;
+}
+
+.servers-scenario::before {
+  content: '· ';
+}
+
 .servers-bot-badge {
   font-size: 0.7rem;
   font-style: normal;
