@@ -46,7 +46,7 @@ description: "Download Quetoo for Linux, macOS, and Windows. Free to download, p
 
 ## Updates
 
-Quetoo updates itself. Game content is downloaded on first launch and kept current from there; new releases are offered when you launch and installed when you quit.
+Quetoo updates itself. Game content is downloaded on first launch and kept current from there; new releases are offered when you launch, and installed with a restart, or when you quit if you'd rather play first.
 
 Two exceptions, where something else is already in charge of updating:
 
