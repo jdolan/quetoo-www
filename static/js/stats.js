@@ -28,25 +28,19 @@ const elBack            = document.getElementById('stats-back');
 // Period helpers — compute from/to from a named period
 // ------------------------------------------------------------------
 
+// Days are UTC, as the service counts them, or an evening in the Americas asks for the day before the
+// service's, and misses the newest frags. The last day is left to the service, whose today it is; and
+// all time names a first day too, as the service answers for this month when it is given none.
 function computeDateParams(period) {
-  if (!period) return {};
-  const now   = new Date();
-  const pad   = n => String(n).padStart(2, '0');
-  const fmt   = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  const today = fmt(now);
-  let from;
-  if (period === 'today') {
-    from = today;
-  } else if (period === 'week') {
-    const d = new Date(now);
-    d.setDate(d.getDate() - d.getDay());
-    from = fmt(d);
-  } else if (period === 'month') {
-    from = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-01`;
-  } else if (period === 'year') {
-    from = `${now.getFullYear()}-01-01`;
-  }
-  return from ? { from, to: today } : {};
+  const now = new Date();
+  const [year, month, day] = [now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()];
+  const first = {
+    today: [year, month, day],
+    week:  [year, month, day - now.getUTCDay()],
+    month: [year, month, 1],
+    year:  [year, 0, 1],
+  }[period] ?? [1970, 0, 1];
+  return { from: new Date(Date.UTC(...first)).toISOString().slice(0, 10) };
 }
 
 function getDateParams()       { return computeDateParams(elPeriod.value); }
