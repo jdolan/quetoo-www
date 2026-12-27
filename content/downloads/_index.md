@@ -13,8 +13,8 @@ description: "Download Quetoo for Linux, macOS, and Windows. Free to download, p
   <div class="download-card">
     <div class="platform-icon"><img src="/icons/windows.svg" class="brand-icon" alt="Windows"></div>
     <h3>Windows</h3>
-    <p>64-bit <tt>.zip</tt> for Windows 10 or later.</p>
-    <a href="https://github.com/jdolan/quetoo/releases/latest#windows" class="btn btn-primary">Download for Windows</a>
+    <p>64-bit installer for Windows 10 or later.</p>
+    <a href="https://github.com/jdolan/quetoo/releases/latest/download/quetoo-x86_64-pc-windows-setup.exe" class="btn btn-primary">Download for Windows</a>
   </div>
   <div class="download-card">
     <div class="platform-icon"><img src="/icons/linux.svg" class="brand-icon" alt="Linux"></div>
@@ -59,9 +59,11 @@ Two exceptions, where something else is already in charge of updating:
 
 Drag `Quetoo.app` to a folder you can write to — for example `~/Applications` — and launch it to play.
 
-### Windows — `.zip` Bundle
+### Windows — Installer
 
-Extract the archive somewhere you can write to, rather than `Program Files`, and run `quetoo.exe`. Windows _SmartScreen_ may warn on first launch. Click **More info**, then **Run anyway** to proceed.
+Run the installer. It puts Quetoo in `Program Files` and on the Start menu, and lets it through Windows' firewall. Windows _SmartScreen_ may warn you about it. Click **More info**, then **Run anyway** to proceed.
+
+If you'd rather not install anything, there is a [`.zip`](https://github.com/jdolan/quetoo/releases/latest/download/quetoo-x86_64-pc-windows.zip) too. Extract it to a folder you can write to, and run `bin\quetoo.exe`.
 
 ### Linux Client — `.tgz` Bundle
 
