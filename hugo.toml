@@ -1,6 +1,7 @@
 baseURL = 'https://quetoo.org/'
 title = 'Quetoo'
 theme = 'quetoo'
+disableKinds = ['taxonomy', 'term']
 
 [language]
   locale = 'en-us'

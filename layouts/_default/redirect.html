@@ -1,14 +1,18 @@
-{{- /* GitHub Pages has no server redirects: a meta refresh and a canonical link send /aces/ to its new home. */ -}}
+{{- /* quetoo.org has moved to wickedoldgames.com/quetoo, where each page is at the same address under /quetoo/.
+       GitHub Pages has no server redirects, so every page is a stub: a canonical link and a meta refresh for
+       those who run no script, and a script that keeps the query string and the fragment, which /join/ needs.
+       A page can name its own target with `redirect` in its front matter. */ -}}
+{{- $target := .Params.redirect | default (printf "https://wickedoldgames.com/quetoo%s" .RelPermalink) -}}
 <!DOCTYPE html>
 <html lang="en-us">
 <head>
   <meta charset="utf-8">
   <title>{{ .Title }}</title>
-  <link rel="canonical" href="https://wickedoldgames.com/aces/">
-  <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=https://wickedoldgames.com/aces/">
+  <link rel="canonical" href="{{ $target }}">
+  <meta http-equiv="refresh" content="0; url={{ $target }}">
+  <script>location.replace({{ $target }} + location.search + location.hash);</script>
 </head>
 <body>
-  <p>Aces has moved to <a href="https://wickedoldgames.com/aces/">wickedoldgames.com/aces</a>.</p>
+  <p>This page has moved to <a href="{{ $target }}">{{ $target }}</a>.</p>
 </body>
 </html>
